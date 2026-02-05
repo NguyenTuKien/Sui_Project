@@ -169,37 +169,11 @@ export default function EventList({ onEventSelect, selectedEventId }: EventListP
                       />
                     </div>
                     <p className="text-center text-sm text-gray-600 mb-3">
-                      Quét để check-in tự động
+                      Quét để xem thông tin check-in
                     </p>
                     
-                    {/* Event ID với nút copy */}
-                    {/* <div className="bg-white rounded-lg p-3 border border-gray-200">
-                      <p className="text-xs text-gray-500 mb-1">Event Object ID:</p>
-                      <div className="flex items-center gap-2">
-                        <code className="flex-1 text-xs bg-gray-100 px-2 py-1 rounded break-all font-mono">
-                          {event.id}
-                        </code>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            navigator.clipboard.writeText(event.id)
-                            setCopied(event.id)
-                            setTimeout(() => setCopied(null), 2000)
-                          }}
-                          className="flex-shrink-0 p-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
-                          title="Copy Event ID"
-                        >
-                          {copied === event.id ? (
-                            <Check className="w-4 h-4" />
-                          ) : (
-                            <Copy className="w-4 h-4" />
-                          )}
-                        </button>
-                      </div>
-                    </div> */}
-
                     <p className="text-center text-xs text-gray-400 mt-2">
-                      Hoặc copy link bên dưới để check-in tự động
+                      Trang sẽ có link auto check-in
                     </p>
                   </div>
                 )}
@@ -229,9 +203,9 @@ export default function EventList({ onEventSelect, selectedEventId }: EventListP
                   </div>
                 </div>
 
-                {/* Event ID với nút copy */}
+                {/* Link check-in page */}
                 <div className="mt-4 bg-gray-50 rounded-lg p-3 border border-gray-200">
-                  <p className="text-xs text-gray-500 mb-2">Link check-in tự động:</p>
+                  <p className="text-xs text-gray-500 mb-2">Link check-in:</p>
                   <div className="flex items-center gap-2">
                     <code className="flex-1 text-xs bg-white px-3 py-2 rounded break-all font-mono border border-gray-200">
                       {(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000')}/checkin/{event.id}
