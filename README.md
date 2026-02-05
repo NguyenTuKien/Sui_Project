@@ -117,3 +117,4 @@ MIT
 Built for Sui Hackathon 2024
 
 cloudflared tunnel run sui-tunnel && npm run dev
+# Sui_Project
