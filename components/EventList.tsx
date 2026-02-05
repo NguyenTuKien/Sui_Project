@@ -164,7 +164,7 @@ export default function EventList({ onEventSelect, selectedEventId }: EventListP
                   <div className="mb-4 p-4 bg-gray-50 rounded-lg">
                     <div className="flex justify-center mb-3">
                       <QRCode 
-                        value={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/checkin?eventId=${event.id}`}
+                        value={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/checkin/${event.id}`}
                         size={200} 
                       />
                     </div>
@@ -199,7 +199,7 @@ export default function EventList({ onEventSelect, selectedEventId }: EventListP
                     </div> */}
 
                     <p className="text-center text-xs text-gray-400 mt-2">
-                      Hoặc copy ID trên để check-in thủ công
+                      Hoặc copy link bên dưới để check-in tự động
                     </p>
                   </div>
                 )}
@@ -231,20 +231,21 @@ export default function EventList({ onEventSelect, selectedEventId }: EventListP
 
                 {/* Event ID với nút copy */}
                 <div className="mt-4 bg-gray-50 rounded-lg p-3 border border-gray-200">
-                  <p className="text-xs text-gray-500 mb-2">Event ID:</p>
+                  <p className="text-xs text-gray-500 mb-2">Link check-in tự động:</p>
                   <div className="flex items-center gap-2">
                     <code className="flex-1 text-xs bg-white px-3 py-2 rounded break-all font-mono border border-gray-200">
-                      {event.id}
+                      {(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000')}/checkin/{event.id}
                     </code>
                     <button
                       onClick={(e) => {
                         e.stopPropagation()
-                        navigator.clipboard.writeText(event.id)
+                        const url = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/checkin/${event.id}`
+                        navigator.clipboard.writeText(url)
                         setCopied(event.id)
                         setTimeout(() => setCopied(null), 2000)
                       }}
                       className="flex-shrink-0 p-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
-                      title="Copy Event ID"
+                      title="Copy link"
                     >
                       {copied === event.id ? (
                         <Check className="w-4 h-4" />
