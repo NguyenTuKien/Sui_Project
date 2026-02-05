@@ -9,7 +9,7 @@ export function useWallet() {
   const signAndExecuteTransactionBlock = async (params: any) => {
     return await signAndExecuteTransaction({
       transaction: params.transactionBlock || params.transaction,
-      options: params.options,
+      ...(params.options && { options: params.options }),
     })
   }
 
