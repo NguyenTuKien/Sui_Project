@@ -229,6 +229,32 @@ export default function EventList({ onEventSelect, selectedEventId }: EventListP
                   </div>
                 </div>
 
+                {/* Event ID với nút copy */}
+                <div className="mt-4 bg-gray-50 rounded-lg p-3 border border-gray-200">
+                  <p className="text-xs text-gray-500 mb-2">Event ID:</p>
+                  <div className="flex items-center gap-2">
+                    <code className="flex-1 text-xs bg-white px-3 py-2 rounded break-all font-mono border border-gray-200">
+                      {event.id}
+                    </code>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        navigator.clipboard.writeText(event.id)
+                        setCopied(event.id)
+                        setTimeout(() => setCopied(null), 2000)
+                      }}
+                      className="flex-shrink-0 p-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+                      title="Copy Event ID"
+                    >
+                      {copied === event.id ? (
+                        <Check className="w-4 h-4" />
+                      ) : (
+                        <Copy className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
                 <div className="mt-4 pt-4 border-t border-gray-200">
                   <div className="w-full bg-gray-200 rounded-full h-2">
                     <div

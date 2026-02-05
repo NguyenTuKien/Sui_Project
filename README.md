@@ -115,3 +115,5 @@ MIT
 ## 🙏 Credits
 
 Built for Sui Hackathon 2024
+
+cloudflared tunnel run sui-tunnel && npm run dev
